@@ -1,0 +1,119 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { financingPlans } from '../data/catalog';
+
+export const prerender = true;
+---
+<Site title="TCO Estimator & Financing | YOUR COMPANY NAME" description="Estimate annual and 5-year fleet savings against Euro-4 diesel, then choose direct purchase, green fleet financing, or a full-service operating lease.">
+  <PageHero
+    crumb="TCO & Financing"
+    eyebrow="Financial Modeling & Technical Specs"
+    title="Total Cost of Ownership"
+    accent="Estimator."
+    lead="Benchmark projected annual and 5-year operating expenditure savings against Euro-4 diesel coasters using current Philippine commercial diesel (₱62/L) and depot electricity tariffs."
+  >
+    <a class="btn btn-ghost" href="#plans">See financing structures <Icon name="arrow" /></a>
+  </PageHero>
+
+  <!-- 01 CALCULATOR -->
+  <section class="sec" id="estimator">
+    <div class="wrap">
+      <Eyebrow num="01" label="Interactive Estimator" />
+      <div class="calc" data-reveal>
+        <div class="calc-controls">
+          <div class="calc-field">
+            <div class="calc-label"><label for="calc-units">Fleet Size (Units)</label><output id="out-units" for="calc-units">5 units</output></div>
+            <input id="calc-units" type="range" min="1" max="30" step="1" value="5" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-label"><label for="calc-km">Average Daily Utilization per Unit</label><output id="out-km" for="calc-km">120 km / day</output></div>
+            <input id="calc-km" type="range" min="50" max="220" step="10" value="120" />
+          </div>
+          <div class="calc-field">
+            <div class="calc-label"><label for="calc-kwh">Commercial Electricity Tariff</label><output id="out-kwh" for="calc-kwh">₱11.50 / kWh</output></div>
+            <input id="calc-kwh" type="range" min="8" max="15" step="0.5" value="11.5" />
+          </div>
+
+          <div class="chart" aria-label="Annual operating cost, diesel compared with electric">
+            <span class="chart-title">Annual fleet operating cost</span>
+            <div class="chart-row">
+              <span class="chart-label">Euro-4 diesel</span>
+              <div class="chart-track"><i id="chart-diesel" class="chart-bar diesel" style="--v:1"></i></div>
+              <strong id="chart-diesel-val">—</strong>
+            </div>
+            <div class="chart-row">
+              <span class="chart-label">Electric shuttle</span>
+              <div class="chart-track"><i id="chart-ev" class="chart-bar ev" style="--v:.4"></i></div>
+              <strong id="chart-ev-val">—</strong>
+            </div>
+          </div>
+
+          <p class="calc-note">Illustrative model assumptions: 300 operating days/year, diesel baseline at 5.2 km/L (₱62/L) + ₱145,000/yr PMS, EV efficiency at 0.52 kWh/km + ₱78,000/yr PMS. Formal engineering TCO audits are provided upon route submission.</p>
+        </div>
+
+        <div class="calc-results on-dark" data-spotlight>
+          <div class="calc-primary">
+            <span>Projected Annual Fleet OpEx Savings</span>
+            <strong id="res-annual">₱1,404,754</strong>
+            <small>Combined energy &amp; preventive maintenance reduction</small>
+          </div>
+          <div class="calc-metrics">
+            <div><span>5-Year Cumulative</span><strong id="res-five-year">₱7.02M</strong></div>
+            <div><span>Diesel Displaced / Yr</span><strong id="res-diesel">34,615 L</strong></div>
+            <div><span>Scope 1 CO₂ Cut / Yr</span><strong id="res-co2">92.8 tonnes</strong></div>
+          </div>
+          <button class="btn btn-primary btn-sweep" id="calc-inquire-btn" type="button" data-inquire data-service="Request a fleet quote">Request Formal TCO Audit <Icon name="arrow" /></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 FINANCING -->
+  <section class="sec surface" id="plans">
+    <div class="wrap">
+      <Eyebrow num="02" label="Commercial Acquisition Models" />
+      <div class="split-2">
+        <h2 class="h2" data-split>Flexible Capital &amp; <em>Leasing Structures.</em></h2>
+        <p class="lead" data-reveal>Align fleet electrification with your corporate balance sheet through direct CapEx acquisition, partner-bank green credit facilities, or full-service operating leases.</p>
+      </div>
+
+      <div class="fin-banner" data-reveal>
+        <div class="fin-banner-media frame" data-clip="left">
+          <img src="/images/financing-deal.jpg" alt="Corporate fleet procurement executives shaking hands on an electric vehicle financing agreement" loading="lazy" />
+          <span class="photo-cap"><Icon name="shield" /> Accredited Philippine Partner-Bank Green Credit</span>
+        </div>
+        <div class="fin-banner-body">
+          <span class="plan-tag">Turnkey Commercial Structuring</span>
+          <h3>Built for CFOs, Procurement Committees &amp; ESG Mandates.</h3>
+          <p>Every acquisition model bundles vehicle supply, EVIDA RA 11697 documentation, LTO green-plate processing, and optional depot DC charging hardware under a single commercial agreement.</p>
+          <ul class="ticks" role="list">
+            <li><Icon name="check" /> Volume Fleet Rebates (3+ Units)</li>
+            <li><Icon name="check" /> Bundled Vehicle + Charger Financing</li>
+            <li><Icon name="check" /> 98% Contracted Uptime SLA</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="plans">
+        {financingPlans.map((p) => (
+          <article class:list={['plan on-dark', { 'glow-border featured': p.featured }]} data-spotlight data-reveal>
+            <span class="plan-tag">{p.tag}</span>
+            <h3>{p.title}</h3>
+            <div class="plan-big">{p.price}</div>
+            <p>{p.description}</p>
+            <ul class="ticks" role="list">
+              {p.perks.map((k) => <li><Icon name="check" /> {k}</li>)}
+            </ul>
+            <button class:list={['btn', p.featured ? 'btn-primary btn-sweep' : 'btn-ghost']} type="button" data-inquire data-service={p.service}>{p.cta} <Icon name="arrow" /></button>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand photo="case-district.jpg" />
+</Site>

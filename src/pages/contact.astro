@@ -1,0 +1,129 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import PageHero from '../components/PageHero.astro';
+import { fleetModels, showrooms } from '../data/catalog';
+import { site } from '../data/site';
+
+export const prerender = true;
+const first = fleetModels[0];
+---
+<Site title="Book a Test Drive | YOUR COMPANY NAME" description="Schedule a test drive, unit inspection or on-site estate demo at the Hermosa–Clark commissioning yard, BGC, or your facility.">
+  <PageHero
+    crumb="Book a Test Drive"
+    eyebrow="Demonstration & Yard Inspection"
+    title="Schedule a Test Drive or"
+    accent="Unit Inspection."
+    lead="Inspect rolling stock at our Central Luzon commissioning facility or arrange a private on-site demonstration at your industrial park, campus, or corporate estate."
+    photo="model-hermosa-22.jpg"
+  >
+    <button class="btn btn-ghost" type="button" data-inquire data-service="Request a fleet quote">Request a Fleet Proposal instead <Icon name="arrow" /></button>
+  </PageHero>
+
+  <section class="sec" id="test-drive">
+    <div class="wrap">
+      <Eyebrow num="01" label="Booking Request" />
+      <div class="booking">
+        <aside class="booking-side on-dark" aria-label="Selected vehicle preview and inspection agenda">
+          <div class="booking-preview">
+            <img id="td-preview-img" src={`/images/${first.photo}`} alt={first.alt} />
+            <div class="booking-preview-meta">
+              <span class="chip" id="td-preview-code">{first.code} · {first.badge.toUpperCase()}</span>
+              <strong id="td-preview-name">{first.name}</strong>
+            </div>
+          </div>
+          <div class="booking-specs">
+            <div><small>Capacity</small><strong id="td-spec-seats">22 seated</strong></div>
+            <div><small>Range (A/C On)</small><strong id="td-spec-range">210 km</strong></div>
+            <div><small>Battery</small><strong id="td-spec-battery">105 kWh LFP</strong></div>
+          </div>
+          <div class="agenda">
+            <span class="agenda-kicker">What Your Team Evaluates</span>
+            <ol role="list">
+              <li><span>01</span><div><strong>Chassis, Battery &amp; Cabin Audit</strong><p>Review IP67 LFP pack sealing, low-floor boarding geometry, and 18,000 BTU tropical roof HVAC.</p></div></li>
+              <li><span>02</span><div><strong>Guided Road Test &amp; Acoustic Check</strong><p>Test torque delivery, turning radius, regenerative braking, and sub-62 dB passenger cabin quietness.</p></div></li>
+              <li><span>03</span><div><strong>Depot Charger &amp; Commercial Briefing</strong><p>Walk through electrical load requirements, LTO/EVIDA processing, and CapEx vs. lease numbers.</p></div></li>
+            </ol>
+          </div>
+          <div class="booking-desk">
+            <div><small>Commissioning Yard</small><strong>Hermosa–Clark Corridor, Bataan</strong></div>
+            <div><small>Fleet Desk &amp; Confirmation</small><strong>{site.phone} · 4-Hr SLA</strong></div>
+          </div>
+        </aside>
+
+        <div class="booking-form" data-reveal>
+          <form id="test-drive-form" action="/api/enquiries" method="post">
+            <div class="step-head"><span>01</span><strong>Booking Type &amp; Vehicle</strong></div>
+            <div class="visit-tabs" role="radiogroup" aria-label="Select enquiry purpose">
+              <label class="visit-tab"><input type="radio" name="service" value="Book a test drive" checked /><span>Test Drive</span></label>
+              <label class="visit-tab"><input type="radio" name="service" value="Unit inspection / yard walkthrough" /><span>Unit Inspection</span></label>
+              <label class="visit-tab"><input type="radio" name="service" value="On-site estate fleet demo" /><span>On-Site Estate Demo</span></label>
+            </div>
+            <div class="form-row">
+              <label>Vehicle Model *
+                <select name="model" id="td-model" required>
+                  {fleetModels.map((m) => <option value={`${m.code} — ${m.name}`} data-key={m.key}>{m.code} — {m.name}</option>)}
+                  <option value="Full Lineup & Local Yard Walkthrough" data-key="walkthrough">Full Lineup &amp; Yard Walkthrough</option>
+                </select>
+              </label>
+              <label>Inspection Venue *
+                <select name="visit_location" required>
+                  <option value="Central Luzon Commissioning Yard (Hermosa–Clark, Bataan)">Hermosa–Clark Yard, Bataan</option>
+                  <option value="Metro Manila Briefing & Demo (BGC, Taguig)">BGC Corporate Demo, Taguig</option>
+                  <option value="On-Site at Client Facility / Ecozone">On-Site at Client Facility</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Preferred Date *<input type="date" name="preferred_date" id="td-date" required /></label>
+              <label>Preferred Window *
+                <select name="preferred_time" required>
+                  <option value="Morning (9:00 AM – 12:00 PM)">Morning · 09:00 – 12:00</option>
+                  <option value="Afternoon (1:30 PM – 4:30 PM)">Afternoon · 13:30 – 16:30</option>
+                </select>
+              </label>
+            </div>
+            <div class="step-head"><span>02</span><strong>Representative &amp; Route Notes</strong></div>
+            <div class="form-row">
+              <label>Full Name *<input name="contact_name" autocomplete="name" maxlength="100" placeholder="Juan Dela Cruz" required /></label>
+              <label>Company / Estate / LGU<input name="company" autocomplete="organization" maxlength="120" placeholder="Organization name" /></label>
+            </div>
+            <div class="form-row">
+              <label>Corporate Email *<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@company.ph" required /></label>
+              <label>Direct Phone / Mobile *<input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="+63 9XX XXX XXXX" required /></label>
+            </div>
+            <label>Inspection Priorities, Attendees or Target Route *
+              <textarea name="route" rows="3" maxlength="1500" placeholder="e.g. 3 operations leads visiting to inspect EV-E22 cabin layout, battery specs, and road-test turning radius." required></textarea>
+            </label>
+            <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+            <div class="submit-row">
+              <button class="btn btn-primary btn-sweep" type="submit">Confirm Booking Request <Icon name="arrow" /></button>
+              <span class="privacy">Assigned directly to a fleet engineer · Mon–Sat scheduling</span>
+            </div>
+          </form>
+          <div id="test-drive-status" class="booking-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec surface">
+    <div class="wrap">
+      <Eyebrow num="02" label="Corporate Offices" />
+      <div class="offices">
+        {showrooms.map((s) => (
+          <article class="office lift" data-reveal>
+            <div class="office-media frame"><img src={`/images/${s.photo}`} alt={s.alt} loading="lazy" /><span class="chip">{s.tag}</span></div>
+            <div class="office-body">
+              <h3>{s.name}</h3>
+              <small><Icon name="clock" /> {s.hours}</small>
+              <p><Icon name="pin" /> {s.address}</p>
+              <div class="office-links"><span><Icon name="phone" /> {s.phone}</span><span><Icon name="mail" /> {s.email}</span></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Site>

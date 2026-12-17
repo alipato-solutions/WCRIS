@@ -1,0 +1,165 @@
+---
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { fleetModels, type FleetModel } from '../../data/catalog';
+import { modelNumbers, fleetMax } from '../../data/site';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return fleetModels.map((m) => ({ params: { key: m.key }, props: { model: m } }));
+}
+
+const { model: m } = Astro.props as { model: FleetModel };
+const num = modelNumbers(m);
+const fleetMinCharge = Math.min(...fleetModels.map((x) => modelNumbers(x).charge));
+const idx = fleetModels.findIndex((x) => x.key === m.key);
+const others = fleetModels.filter((x) => x.key !== m.key);
+const next = fleetModels[(idx + 1) % fleetModels.length];
+const prev = fleetModels[(idx - 1 + fleetModels.length) % fleetModels.length];
+
+const bars = [
+  { label: 'Range (A/C on)', value: `${num.range} km`, v: num.range / fleetMax.range },
+  { label: 'LFP battery', value: `${num.battery} kWh`, v: num.battery / fleetMax.battery },
+  { label: 'Seated capacity', value: `${num.seats} seats`, v: num.seats / fleetMax.seats },
+  { label: 'Peak output', value: `${num.motor} kW`, v: num.motor / fleetMax.motor },
+  { label: 'DC charge speed, 20–80%', value: `${num.charge} min`, v: fleetMinCharge / num.charge, note: 'longer bar = faster' },
+];
+const specs: [string, string][] = [
+  ['Capacity', m.seats],
+  ['Battery', m.battery],
+  ['Range', m.range],
+  ['DC Fast Charge', m.fastCharge],
+  ['Peak Motor', m.motor],
+  ['Dimensions', m.dimensions],
+  ['Warranty', m.warranty],
+];
+---
+<Site title={`${m.name} (${m.code}) | YOUR COMPANY NAME`} description={`${m.code} ${m.name}: ${m.tagline}. ${m.seats}, ${m.battery}, ${m.range}.`}>
+  <!-- MODEL HERO -->
+  <section class="model-hero on-dark grid-bg">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap model-hero-grid">
+      <div class="model-hero-copy">
+        <nav class="crumbs" aria-label="Breadcrumb" data-intro="1">
+          <a class="tlink" href="/fleet">Fleet</a><span aria-hidden="true">/</span><span aria-current="page">{m.name}</span>
+        </nav>
+        <span class="chip chip-lg" data-intro="2">{m.code} · {m.badge}</span>
+        <h1 class="hero-title model-title" data-intro-lines><span class="split-line"><span>{m.name}</span></span></h1>
+        <p class="hero-lead" data-intro="3">{m.tagline}.</p>
+        <div class="key-specs" data-intro="4">
+          <div><strong><span data-odometer>{num.range}</span><small>km</small></strong><span>Range, A/C on</span></div>
+          <div><strong><span data-odometer>{num.battery}</span><small>kWh</small></strong><span>LFP battery</span></div>
+          <div><strong><span data-odometer>{num.seats}</span><small>seats</small></strong><span>Seated capacity</span></div>
+        </div>
+        <div class="model-price" data-intro="5">
+          <div><small>Indicative Unit Price</small><strong>{m.price}</strong></div>
+          <div><small>Operating Lease</small><strong>{m.leaseFrom.replace(' lease', '')}</strong></div>
+        </div>
+        <div class="hero-actions" data-intro="6">
+          <button class="btn btn-primary btn-sweep" type="button" data-inquire data-service="Request a fleet quote"
+            data-prefill={`Interested in ${m.code} — ${m.name} (${m.price}). Please send full spec sheet and quotation for our route: `}>
+            Request Formal Quote <Icon name="arrow" />
+          </button>
+          <a class="btn btn-ghost" href={`/contact?model=${m.key}#test-drive`}>Book a Test Drive <Icon name="diagonal" /></a>
+        </div>
+      </div>
+      <div class="model-hero-media">
+        <img src={`/images/${m.photo}`} alt={m.alt} fetchpriority="high" style={`view-transition-name: model-${m.key}`} />
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW + HIGHLIGHTS -->
+  <section class="sec">
+    <div class="wrap">
+      <Eyebrow num="01" label="Platform Overview" />
+      <div class="split-2">
+        <p class="statement" data-split>{m.summary}</p>
+        <ul class="highlights" role="list">
+          {m.highlights.map((h) => (
+            <li data-reveal><span class="check"><Icon name="check" /></span>{h}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC GRAPHIC + DATASHEET -->
+  <section class="sec surface">
+    <div class="wrap">
+      <Eyebrow num="02" label="Technical Specification" />
+      <div class="spec-grid">
+        <div>
+          <h2 class="h2" data-split>How the {m.code} <em>measures up.</em></h2>
+          <p class="lead" data-reveal>Each bar is scaled against the largest figure in the four-model fleet.</p>
+          <div class="sbars">
+            {bars.map((b) => (
+              <div class="sbar" data-bar style={`--v:${b.v.toFixed(3)}`}>
+                <div class="sbar-head"><span>{b.label}{b.note && <small> · {b.note}</small>}</span><strong>{b.value}</strong></div>
+                <div class="sbar-track"><i></i></div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="datasheet" data-reveal>
+          <div class="datasheet-head">
+            <span class="chip chip-light">{m.code}</span>
+            <strong>Datasheet</strong>
+          </div>
+          <dl>
+            {specs.map(([k, v]) => (
+              <div class="row-shift"><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+            <div><dt>Indicative Price</dt><dd class="price">{m.price}</dd></div>
+          </dl>
+          <button class="btn btn-dark" type="button" data-inquire data-service="Request a fleet quote"
+            data-prefill={`Please send the formal PDF datasheet for ${m.code} — ${m.name}.`}>
+            Request PDF Datasheet <Icon name="arrow" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="sec">
+    <div class="wrap">
+      <Eyebrow num="03" label="Compare the Fleet" />
+      <div class="split-2">
+        <h2 class="h2" data-split>The rest of the <em>lineup.</em></h2>
+        <div class="pager-links" data-reveal>
+          <a class="tlink" href={`/fleet/${prev.key}`}><Icon name="left" /> {prev.name}</a>
+          <a class="tlink" href={`/fleet/${next.key}`}>{next.name} <Icon name="right" /></a>
+        </div>
+      </div>
+      <div class="compare-row">
+        {others.map((o) => {
+          const on = modelNumbers(o);
+          return (
+            <a class="compare-card lift" href={`/fleet/${o.key}`} data-reveal>
+              <div class="frame compare-media">
+                <img src={`/images/${o.photo}`} alt={o.alt} loading="lazy" style={`view-transition-name: model-${o.key}`} />
+                <span class="chip">{o.code}</span>
+              </div>
+              <div class="compare-body">
+                <strong>{o.name}</strong>
+                <small>{o.badge}</small>
+                <dl class="mini-specs">
+                  <div><dt>Seats</dt><dd>{on.seats}</dd></div>
+                  <div><dt>Range</dt><dd>{on.range} km</dd></div>
+                  <div><dt>Battery</dt><dd>{on.battery} kWh</dd></div>
+                </dl>
+                <span class="go">View {o.name} <Icon name="diagonal" /></span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand photo="case-industrial.jpg" />
+</Site>

@@ -1,0 +1,188 @@
+---
+import Brand from '../components/Brand.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/services';
+import { fleetModels } from '../data/catalog';
+import { site, nav, footerPages } from '../data/site';
+import '../styles/wcris.css';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+const fleetJson = JSON.stringify(Object.fromEntries(fleetModels.map((m) => [m.key, m])));
+---
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content={description} />
+  <meta name="view-transition" content="same-origin" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script is:inline>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.add('revealed-all'); }, 3000);
+    }
+  </script>
+</head>
+<body>
+<div class="wc" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" data-progress aria-hidden="true"></div>
+
+  <header class="site-header" data-header data-hide-on-scroll>
+    <div class="topbar">
+      <div class="wrap topbar-row">
+        <span><Icon name="shield" /> {site.compliance}</span>
+        <span class="topbar-contacts">
+          <span><Icon name="phone" /> {site.phone}</span>
+          <span><Icon name="mail" /> {site.email}</span>
+        </span>
+      </div>
+    </div>
+    <div class="wrap bar">
+      <a class="brand-link" href="/" aria-label={`${site.name} home`}><Brand /></a>
+      <nav class="nav" aria-label="Main">
+        {nav.map((item) =>
+          'children' in item ? (
+            <div class="nav-drop">
+              <a href={item.href} class:list={['nav-link', { active: isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label} <span class="caret" aria-hidden="true"></span>
+              </a>
+              <div class="drop-panel">
+                <div class="drop-grid">
+                  {item.children.map((c) => (
+                    <a class="drop-item" href={c.href}>
+                      <span class="drop-thumb"><img src={`/images/${c.photo}`} alt="" loading="lazy" /></span>
+                      <span class="drop-text">
+                        <small>{c.code} · {c.note}</small>
+                        <strong>{c.label}</strong>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+                <a class="drop-all tlink" href="/fleet">Compare the full fleet <Icon name="arrow" /></a>
+              </div>
+            </div>
+          ) : (
+            <a href={item.href} class:list={['nav-link', { active: isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          ),
+        )}
+      </nav>
+      <div class="bar-actions">
+        <a class="btn btn-primary btn-sweep btn-sm" href="/contact#test-drive">Book a Test Drive <Icon name="arrow" /></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-open aria-label="Open menu"><Icon name="menu" /></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden data-menu>
+    <div class="wrap menu-top">
+      <a class="brand-link" href="/" aria-label={`${site.name} home`}><Brand /></a>
+      <button class="menu-btn spin-x" type="button" data-menu-close aria-label="Close menu"><Icon name="close" /></button>
+    </div>
+    <nav class="wrap menu-links" aria-label="Mobile">
+      <a href="/" data-menu-link>Overview</a>
+      {nav.map((item) => (
+        <>
+          <a href={item.href} data-menu-link>{item.label}</a>
+          {'children' in item && (
+            <div class="menu-sub">
+              {item.children.map((c) => <a href={c.href} data-menu-link><small>{c.code}</small> {c.label}</a>)}
+            </div>
+          )}
+        </>
+      ))}
+      <a class="btn btn-primary menu-cta" href="/contact#test-drive" data-menu-link>Book a Test Drive <Icon name="arrow" /></a>
+      <div class="menu-contacts">
+        <span><Icon name="phone" /> {site.phone}</span>
+        <span><Icon name="mail" /> {site.email}</span>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <a class="brand-link" href="/" aria-label={`${site.name} home`}><Brand /></a>
+        <p>{site.blurb}</p>
+        <span class="footer-compliance"><Icon name="shield" /> EVIDA RA 11697 Compliant · LTO-Ready Fleet Supply</span>
+      </div>
+      <div class="footer-col">
+        <strong>Explore</strong>
+        {footerPages.map((p) => <a class="tlink" href={p.href}>{p.label}</a>)}
+      </div>
+      <div class="footer-col">
+        <strong>Commercial Models</strong>
+        {fleetModels.map((m) => <a class="tlink" href={`/fleet/${m.key}`}>{m.code} — {m.name}</a>)}
+      </div>
+      <div class="footer-col">
+        <strong>Corporate Offices</strong>
+        <span>Hermosa–Clark Hub, Bataan</span>
+        <span>High Street South, BGC, Taguig</span>
+        <span>{site.phone}</span>
+        <span>{site.email}</span>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Your Company Name Inc. · Commercial Mockup Showcase · Stock photography via Unsplash, Pexels &amp; Wikimedia Commons</span>
+      <a class="tlink" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="lightbox-dialog" class="lightbox-dialog" aria-labelledby="lightbox-title">
+    <button class="dialog-close spin-x" aria-label="Close image preview"><Icon name="close" /></button>
+    <div class="lightbox-frame" id="lightbox-frame"></div>
+    <div class="lightbox-bar">
+      <h3 id="lightbox-title"></h3>
+      <p id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <button class="dialog-close spin-x" aria-label="Close enquiry form"><Icon name="close" /></button>
+    <div class="dialog-body">
+      <div class="eyebrow">Corporate Fleet Desk</div>
+      <h2 id="enquiry-title">Request a Fleet Proposal.</h2>
+      <form id="enquiry-form" action="/api/enquiries" method="post">
+        <div class="form-row">
+          <label>Full Name<input name="contact_name" autocomplete="name" maxlength="100" required /></label>
+          <label>Organization / Estate / LGU<input name="company" autocomplete="organization" maxlength="120" placeholder="Company name" /></label>
+        </div>
+        <div class="form-row">
+          <label>Corporate Email<input type="email" name="email" autocomplete="email" maxlength="254" required /></label>
+          <label>Projected Fleet Volume
+            <select name="fleet_size">
+              <option value="1–2 units">1–2 units</option>
+              <option value="3–5 units">3–5 units</option>
+              <option value="6–15 units">6–15 units</option>
+              <option value="16+ units">16+ units</option>
+            </select>
+          </label>
+        </div>
+        <label>Enquiry Category<select name="service">{services.map((s) => <option>{s}</option>)}</select></label>
+        <label>Route Profile, Location &amp; Model Requirements<textarea name="route" rows="3" maxlength="1500" placeholder="e.g. 8 × EV-E22 units for multi-shift staff pickups in Hermosa Ecozone, Bataan" required></textarea></label>
+        <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <button class="btn btn-primary btn-sweep" type="submit">Submit Fleet Enquiry <Icon name="arrow" /></button>
+      </form>
+      <p id="form-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="wc-fleet" set:html={fleetJson}></script>
+</div>
+<script>
+  import '../scripts/app.ts';
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+---
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { fleetModels, clientShowcase, cabinFeatures } from '../../data/catalog';
+
+export const prerender = true;
+---
+<Site title="Fleet Portfolio | YOUR COMPANY NAME" description="Four purpose-built commercial electric shuttle platforms, 12 to 22 seats, delivered LTO-ready with EVIDA green plates and IP67 LFP batteries.">
+  <PageHero
+    crumb="Fleet"
+    eyebrow="Commercial Vehicle Portfolio"
+    title="Four Purpose-Built"
+    accent="Shuttle Platforms."
+    lead="Delivered LTO-ready with EVIDA green plates, IP67 LFP battery architecture, 5-year powertrain coverage, and corporate livery integration. Select any model to review full technical specifications."
+    photo="fleet-hub.jpg"
+  >
+    <a class="btn btn-ghost" href="#matrix">Compare specifications <Icon name="arrow" /></a>
+  </PageHero>
+
+  <!-- 01 MODELS -->
+  <section class="sec">
+    <div class="wrap">
+      <Eyebrow num="01" label="The Lineup" />
+      <div class="fleet-grid">
+        {fleetModels.map((m, i) => (
+          <a class="fleet-tile" href={`/fleet/${m.key}`} data-reveal>
+            <div class="fleet-tile-media frame">
+              <img src={`/images/${m.photo}`} alt={m.alt} loading={i < 2 ? undefined : 'lazy'} style={`view-transition-name: model-${m.key}`} />
+              <span class="chip">{m.code} · {m.badge}</span>
+              <span class="fleet-tile-go" aria-hidden="true"><Icon name="diagonal" /></span>
+            </div>
+            <div class="fleet-tile-body">
+              <div>
+                <strong class="fleet-tile-name">{m.name}</strong>
+                <small>{m.tagline}</small>
+              </div>
+              <dl class="fleet-tile-specs">
+                <div><dt><Icon name="people" /> Capacity</dt><dd>{m.seats.split(' (')[0]}</dd></div>
+                <div><dt><Icon name="battery" /> Battery</dt><dd>{m.battery.split(' (')[0]}</dd></div>
+                <div><dt><Icon name="gauge" /> Range</dt><dd>{m.range}</dd></div>
+                <div><dt><Icon name="bolt" /> DC charge</dt><dd>{m.fastCharge.split(' (')[0]}</dd></div>
+              </dl>
+              <div class="fleet-tile-foot">
+                <div><small>Indicative Unit Price</small><strong>{m.price}</strong></div>
+                <span class="lease-pill">{m.leaseFrom}</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 LOCAL BUILDS -->
+  <section class="sec surface" id="local-builds">
+    <div class="wrap">
+      <Eyebrow num="02" label="Local Commissioning & Custom Liveries" />
+      <div class="split-2">
+        <h2 class="h2" data-split>Philippine Fleet Builds &amp; <em>Client Inspections.</em></h2>
+        <p class="lead" data-reveal>Representative unit configurations, custom estate liveries, and cabin inspections for Hermosa Ecozone and Pampanga deployments. Select any photograph to expand full resolution.</p>
+      </div>
+      <div class="showcase">
+        {clientShowcase.map((s, i) => (
+          <article class="show-card" data-reveal>
+            <button type="button" class:list={['show-media frame', { 'studio-dark': s.studioDark }]} data-lightbox={`/images/${s.photo}`} data-lightbox-title={s.title} data-lightbox-caption={s.caption} aria-label={`View full image: ${s.title}`}>
+              <img src={`/images/${s.photo}`} alt={s.alt} loading="lazy" />
+              <span class="chip">{s.tag}</span>
+              <span class="zoom-chip">Inspect full photo <Icon name="diagonal" /></span>
+            </button>
+            <div class="show-body">
+              <span class="loc"><Icon name="pin" /> {s.location}</span>
+              <h3>{s.title}</h3>
+              <p>{s.caption}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ENGINEERING & SAFETY -->
+  <section class="sec">
+    <div class="wrap">
+      <Eyebrow num="03" label="Engineering & Safety Standards" />
+      <div class="safety-grid">
+        <div>
+          <h2 class="h2" data-split>Engineered for Uptime, <em>Safety &amp; ESG Governance.</em></h2>
+          <p class="lead" data-reveal>Every platform is specified to meet corporate occupational safety requirements, monsoon wading durability, and Scope 1 &amp; 2 fleet decarbonization targets.</p>
+          <ul class="feature-list" role="list">
+            {cabinFeatures.map((f) => (
+              <li data-reveal>
+                <span class="icon-badge"><Icon name={f.icon} /></span>
+                <div><h3>{f.title}</h3><p>{f.copy}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <figure class="safety-photo frame" data-clip="up">
+          <img src="/images/cabin-lowfloor.jpg" alt="Low-floor commercial electric shuttle interior with high-contrast safety handrails and wheelchair bay" loading="lazy" />
+          <figcaption class="photo-cap"><Icon name="shield" /> Low-Floor PWD Zone · Commercial Safety Interior</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 MATRIX -->
+  <section class="sec surface" id="matrix">
+    <div class="wrap">
+      <Eyebrow num="04" label="Technical Comparison" />
+      <div class="split-2">
+        <h2 class="h2" data-split>Commercial Fleet <em>Technical Matrix.</em></h2>
+        <p class="lead" data-reveal>Standard Philippine tropical HVAC configuration · Indicative EXW / LTO-ready pricing.</p>
+      </div>
+      <div class="table-card" data-reveal>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Fleet technical matrix (scrolls sideways)">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Model</th><th scope="col">Capacity</th><th scope="col">LFP Battery</th><th scope="col">Range (A/C On)</th>
+                <th scope="col">DC Fast Charge</th><th scope="col">Peak Output</th><th scope="col">Indicative Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fleetModels.map((m) => (
+                <tr>
+                  <th scope="row"><a class="tlink" href={`/fleet/${m.key}`}><span class="chip chip-light">{m.code}</span> {m.name}</a></th>
+                  <td>{m.seats}</td><td>{m.battery}</td><td>{m.range}</td><td>{m.fastCharge}</td><td>{m.motor}</td>
+                  <td class="price-cell">{m.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand photo="model-metro-18.jpg" />
+</Site>

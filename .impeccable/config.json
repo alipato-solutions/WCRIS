@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-17T12:53:30.791Z",
+        "reason": "Owner approved Revision 1 plan (A1: keep the original page's Inter and colours) on 2026-12-17; Inter is the existing brand face"
+      }
+    ]
+  }
+}

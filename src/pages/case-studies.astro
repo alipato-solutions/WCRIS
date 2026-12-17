@@ -1,0 +1,45 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { deployments } from '../data/catalog';
+
+export const prerender = true;
+---
+<Site title="Client Case Studies | YOUR COMPANY NAME" description="Representative enterprise electric shuttle deployments in Hermosa, Clark and Sta. Rosa: energy cost reduction, schedule reliability and CO₂ avoided.">
+  <PageHero
+    crumb="Case Studies"
+    eyebrow="Client Case Studies"
+    title="Proven Performance Across"
+    accent="Philippine Corridors."
+    lead="Representative enterprise deployments illustrating operational reliability, energy cost reduction, and verifiable Scope 1 emissions abatement."
+    photo="hero-shuttle.jpg"
+  />
+
+  <section class="sec">
+    <div class="wrap cases">
+      {deployments.map((d, i) => (
+        <article class:list={['case', { flip: i % 2 === 1 }]}>
+          <figure class="case-media frame" data-clip={i % 2 ? 'right' : 'left'}>
+            <img src={`/images/${d.photo}`} alt={d.alt} loading={i === 0 ? undefined : 'lazy'} />
+            <figcaption class="case-credit">Photo by <a href={d.source}>{d.photographer}</a> · <a href={`https://creativecommons.org/licenses/by-sa/${d.photoLicense}/`}>CC BY-SA {d.photoLicense}</a></figcaption>
+          </figure>
+          <div class="case-copy">
+            <Eyebrow num={`0${i + 1}`} label={d.location} />
+            <h2 class="case-title" data-split>{d.client}</h2>
+            <p class="case-stat" data-reveal>{d.stat}</p>
+            <span class="fleet-line" data-reveal><Icon name="bolt" /> {d.fleet}</span>
+            <blockquote class="case-quote" data-reveal>
+              <p>“{d.quote}”</p>
+              <footer><strong>{d.person}</strong><span>{d.role}</span></footer>
+            </blockquote>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand photo="fleet-hub.jpg" />
+</Site>

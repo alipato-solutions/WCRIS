@@ -1,0 +1,8 @@
+<!-- Paste inside <head> in BaseLayout.astro. Turns reveals on only when JS runs and motion is allowed;
+     if motion never starts within 3s, everything is shown. -->
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__motion) document.documentElement.classList.add('revealed-all'); }, 3000);
+  }
+</script>

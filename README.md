@@ -14,6 +14,6 @@ Each successful submission creates a private JSON file in `.data/enquiries/`. Se
 
 ## Editing
 
-The homepage is in `src/pages/index.astro`, branding in `src/components/`, styles in `src/styles/site.css`, and local images in `public/images/`.
+Pages are in `src/pages/` (Home, `fleet/` with one generated page per model, infrastructure, tco-financing, case-studies, company, contact). The shared header, menu, footer and dialogs are in `src/layouts/Site.astro`. Content data is in `src/data/catalog.ts` and `src/data/site.ts`, styles in `src/styles/wcris.css`, page behaviour in `src/scripts/app.ts`, and the motion library copy in `src/motion/`. Local images are in `public/images/` (credits in `CREDITS.md`). Design rules: `DESIGN.md`. Revision history: `HANDOFF-NOTES.md`.
 
 Luntian is a concept brand. Service descriptions and proposed routes are illustrative. The opening landscape is AI-generated from the supplied shuttle reference. The vehicle and cabin photographs and charging concept diagram were supplied for this project.

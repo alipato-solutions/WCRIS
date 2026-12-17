@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+interface Props { photo?: string }
+const { photo = 'hero-shuttle.jpg' } = Astro.props;
+---
+<section class="sec cta-sec" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-band on-dark">
+      <div class="cta-photo" data-parallax="8" aria-hidden="true"><img src={`/images/${photo}`} alt="" loading="lazy" /></div>
+      <div class="cta-shade" aria-hidden="true"></div>
+      <div class="cta-copy">
+        <Eyebrow label="Enterprise Fleet Advisory" />
+        <h2 id="cta-title" data-split>Schedule an Executive <em>Fleet Consultation.</em></h2>
+        <p data-reveal>Book a live demonstration at our Central Luzon commissioning hub or request a formal commercial proposal with route simulation, depot charger engineering, and 5-year TCO analysis.</p>
+      </div>
+      <div class="cta-actions" data-reveal>
+        <button class="btn btn-primary btn-sweep" type="button" data-inquire data-service="Request a fleet quote">Request Fleet Proposal <Icon name="arrow" /></button>
+        <a class="btn btn-ghost" href="/contact#test-drive">Book Test Drive / Unit Check <Icon name="diagonal" /></a>
+      </div>
+    </div>
+  </div>
+</section>

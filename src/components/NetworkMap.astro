@@ -1,0 +1,71 @@
+---
+/**
+ * Schematic charging network (not to scale). Places and roles are the ones the page already names:
+ * Cavite solar & ESS hub; BGC Taguig and Makati pilot hubs; Bataan and Pampanga corridors; Pampanga and Laguna spare-parts hubs.
+ * Lines draw in (data-draw), nodes pop (data-draw-pop), and a dashed "current" runs along each route (CSS, off with reduced motion).
+ */
+const hub = { x: 196, y: 404 };
+const nodes = [
+  { id: 'hermosa', x: 104, y: 136, name: 'Hermosa, Bataan', role: 'Ecozone corridor', side: 'right', dy: 26 },
+  { id: 'clark', x: 300, y: 70, name: 'Clark, Pampanga', role: 'Corridor · Spare parts', side: 'right', dy: 4 },
+  { id: 'makati', x: 318, y: 262, name: 'Makati', role: 'Pilot hub', side: 'left', dy: -18 },
+  { id: 'bgc', x: 412, y: 300, name: 'BGC, Taguig', role: 'Pilot hub', side: 'right', dy: 4 },
+  { id: 'laguna', x: 404, y: 452, name: 'Sta. Rosa, Laguna', role: 'Spare parts hub', side: 'below', dy: 34 },
+];
+const curve = (a: { x: number; y: number }, b: { x: number; y: number }, bend = 0.18) => {
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  const dx = b.x - a.x, dy = b.y - a.y;
+  return `M${a.x} ${a.y} Q${mx - dy * bend} ${my + dx * bend} ${b.x} ${b.y}`;
+};
+const routes = nodes.map((n) => curve(hub, n));
+const corridor = curve(nodes[0], nodes[1], -0.12);
+---
+<figure class="netmap">
+  <svg viewBox="0 0 520 520" role="img" aria-labelledby="netmap-title netmap-desc">
+    <title id="netmap-title">Integrated EV charging network, schematic</title>
+    <desc id="netmap-desc">Cavite solar and energy storage hub dispatching mobile chargers to Hermosa Bataan, Clark Pampanga, Makati, BGC Taguig and Sta. Rosa Laguna.</desc>
+    <defs>
+      <radialGradient id="nm-glow"><stop offset="0" stop-color="#34d399" stop-opacity=".45" /><stop offset="1" stop-color="#34d399" stop-opacity="0" /></radialGradient>
+      <pattern id="nm-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" fill-opacity=".09" /></pattern>
+    </defs>
+    <rect width="520" height="520" fill="url(#nm-dots)" />
+    <circle cx={hub.x} cy={hub.y} r="120" fill="url(#nm-glow)" class="nm-breathe" />
+    <path class="nm-line nm-corridor" d={corridor} data-draw />
+    {routes.map((d) => <path class="nm-line" d={d} data-draw />)}
+    <path class="nm-flow nm-corridor-flow" d={corridor} />
+    {routes.map((d, i) => <path class="nm-flow" d={d} style={`animation-delay:${-i * 0.6}s`} />)}
+    {nodes.map((n) => (
+      <g class="nm-node" data-draw-pop>
+        <circle cx={n.x} cy={n.y} r="13" class="nm-ring" />
+        <circle cx={n.x} cy={n.y} r="5.5" class="nm-dot" />
+      </g>
+    ))}
+    <g class="nm-hub" data-draw-pop>
+      <circle cx={hub.x} cy={hub.y} r="30" class="nm-hub-ring" />
+      <circle cx={hub.x} cy={hub.y} r="20" class="nm-hub-core" />
+      <g transform={`translate(${hub.x - 10} ${hub.y - 10}) scale(.84)`} class="nm-hub-icon">
+        <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </g>
+    </g>
+    {nodes.map((n) => {
+      const x = n.side === 'right' ? n.x + 26 : n.side === 'left' ? n.x - 22 : n.x;
+      const anchor = n.side === 'right' ? 'start' : n.side === 'left' ? 'end' : 'middle';
+      return (
+        <g class="nm-label" transform={`translate(${x} ${n.y + n.dy - (n.side === 'below' ? 0 : 4)})`} text-anchor={anchor}>
+          <text class="nm-name">{n.name}</text>
+          <text class="nm-role" y="16">{n.role}</text>
+        </g>
+      );
+    })}
+    <g class="nm-label" transform={`translate(${hub.x} ${hub.y + 54})`} text-anchor="middle">
+      <text class="nm-name">Cavite Solar &amp; ESS</text>
+      <text class="nm-role" y="16">Generation · Storage · Dispatch</text>
+    </g>
+  </svg>
+  <figcaption>
+    <span><i class="lg lg-hub"></i>Solar &amp; ESS hub</span>
+    <span><i class="lg lg-node"></i>Pilot hub / corridor</span>
+    <span><i class="lg lg-route"></i>Mobile charger dispatch</span>
+    <span class="nm-note">Schematic · not to scale</span>
+  </figcaption>
+</figure>

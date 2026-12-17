@@ -1,0 +1,10 @@
+---
+/** Numbered section label: "01 ——— Corporate Overview". The line grows in (data-grow). */
+interface Props { num?: string; label: string }
+const { num, label } = Astro.props;
+---
+<div class="eyebrow" data-reveal>
+  {num && <span class="eyebrow-num">{num}</span>}
+  <span class="eyebrow-line" data-grow aria-hidden="true"></span>
+  <span>{label}</span>
+</div>

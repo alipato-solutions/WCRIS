@@ -1,0 +1,112 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { storyStats, valueStrip, sectorBar, faqs, showrooms } from '../data/catalog';
+
+export const prerender = true;
+---
+<Site title="Company & FAQ | YOUR COMPANY NAME" description="A Philippine enterprise fleet distributor of 12- to 22-seater commercial electric shuttles: corporate overview, offices and procurement FAQ.">
+  <PageHero
+    crumb="Company"
+    eyebrow="Corporate Overview"
+    title="Commercial EV Mobility,"
+    accent="Delivered Turnkey."
+    lead="Your Company Name is a Philippine enterprise fleet distributor specializing in 12- to 22-seater commercial electric shuttle mini buses. Every vehicle is specified for tropical duty cycles, high-utilization shift schedules, and predictable long-term asset economics."
+    photo="corp-hq.jpg"
+  />
+
+  <!-- 01 STORY -->
+  <section class="sec">
+    <div class="wrap story-grid">
+      <figure class="story-photo frame" data-clip="up">
+        <img src="/images/fleet-hub.jpg" alt="Fleet of commercial green electric transit buses staged at a commissioning depot" loading="lazy" />
+        <figcaption class="photo-cap"><Icon name="pin" /> Central Luzon Commissioning &amp; PDI Facility</figcaption>
+      </figure>
+      <div>
+        <Eyebrow num="01" label="Single Accountable Partner" />
+        <p class="statement" data-split>We act as a single accountable partner for PEZA ecozones, corporate campuses, property developers, and transport cooperatives—integrating vehicle supply, depot DC charging, EVIDA/LTO compliance, operator certification, and SLA-backed field service.</p>
+        <ul class="sector-tags" role="list" data-reveal>
+          {sectorBar.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 NUMBERS -->
+  <section class="sec on-dark grid-bg">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <Eyebrow num="02" label="Operational Performance" />
+      <div class="stats stats-dark">
+        {storyStats.map((s) => (
+          <div class="stat" data-reveal>
+            <strong class="stat-num"><span data-odometer>{s.value}</span></strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+      <ul class="values values-dark" role="list">
+        {valueStrip.map(([icon, title, sub]) => (
+          <li class="value" data-reveal>
+            <span class="icon-badge dark"><Icon name={icon} /></span>
+            <strong>{title}</strong>
+            <small>{sub}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 OFFICES -->
+  <section class="sec" id="offices">
+    <div class="wrap">
+      <Eyebrow num="03" label="Corporate Offices" />
+      <h2 class="h2" data-split>Central Luzon &amp; <em>Metro Manila.</em></h2>
+      <div class="offices">
+        {showrooms.map((s) => (
+          <article class="office lift" data-reveal>
+            <div class="office-media frame"><img src={`/images/${s.photo}`} alt={s.alt} loading="lazy" /><span class="chip">{s.tag}</span></div>
+            <div class="office-body">
+              <h3>{s.name}</h3>
+              <small><Icon name="clock" /> {s.hours}</small>
+              <p><Icon name="pin" /> {s.address}</p>
+              <div class="office-links"><span><Icon name="phone" /> {s.phone}</span><span><Icon name="mail" /> {s.email}</span></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 FAQ -->
+  <section class="sec surface" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <Eyebrow num="04" label="Procurement & Technical FAQ" />
+        <h2 class="h2" data-split>Key Specifications &amp; <em>Compliance.</em></h2>
+        <p class="lead" data-reveal>Concise technical guidance for procurement committees, estate engineers, and corporate sustainability leads.</p>
+        <div class="doc-card" data-reveal>
+          <div class="doc-media frame"><img src="/images/charging-plug.jpg" alt="Commercial CCS2 EV charging connector plugged into an electric vehicle inlet" loading="lazy" /></div>
+          <div class="doc-body">
+            <strong>Request Technical Documentation</strong>
+            <p>Receive formal PDF vehicle datasheets, CAD charger footprints, and EVIDA compliance briefs within one business day.</p>
+            <button class="tlink" type="button" data-inquire data-service="General enquiry">Contact Fleet Engineering <Icon name="arrow" /></button>
+          </div>
+        </div>
+      </div>
+      <div class="accordion" data-reveal>
+        {faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary><span class="acc-num">0{i + 1}</span>{f.q}<span class="acc-icon" aria-hidden="true"></span></summary>
+            <div class="acc-body"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand photo="cabin-executive.jpg" />
+</Site>
