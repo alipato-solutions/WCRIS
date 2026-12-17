@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { mkdir, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
+import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { services } from "../../data/services";
 
@@ -54,32 +55,35 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const directory = resolve(process.env.ENQUIRY_DIR || ".data/enquiries");
+  const defaultDir = process.env.VERCEL
+    ? join(tmpdir(), "enquiries")
+    : ".data/enquiries";
+  const directory = resolve(process.env.ENQUIRY_DIR || defaultDir);
   const createdAt = new Date().toISOString();
+  const payload = {
+    createdAt,
+    name,
+    company,
+    email,
+    phone,
+    service,
+    fleetSize,
+    model,
+    visitLocation,
+    preferredDate,
+    preferredTime,
+    route,
+  };
   try {
     await mkdir(directory, { recursive: true, mode: 0o700 });
     await writeFile(
       join(directory, randomUUID() + ".json"),
-      JSON.stringify(
-        {
-          createdAt,
-          name,
-          company,
-          email,
-          phone,
-          service,
-          fleetSize,
-          model,
-          visitLocation,
-          preferredDate,
-          preferredTime,
-          route,
-        },
-        null,
-        2,
-      ),
+      JSON.stringify(payload, null, 2),
       { flag: "wx", mode: 0o600 },
     );
+    if (process.env.VERCEL) {
+      console.info("[enquiry]", JSON.stringify(payload));
+    }
   } catch {
     return Response.json(
       { message: "Your enquiry could not be saved. Please try again." },
