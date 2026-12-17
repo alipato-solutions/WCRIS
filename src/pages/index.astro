@@ -15,6 +15,7 @@ import {
   processSteps,
   financingPlans,
   deployments,
+  whatsappConfig,
   faqs,
   showrooms,
 } from '../data/catalog';
@@ -23,6 +24,7 @@ import '../styles/site.css';
 export const prerender = true;
 
 const firstSlide = heroSlides[0];
+const whatsappHref = `https://wa.me/${whatsappConfig.phoneDigits}?text=${encodeURIComponent(whatsappConfig.defaultMessage)}`;
 const fleetJson = JSON.stringify(
   Object.fromEntries(fleetModels.map((m) => [m.key, m])),
 );
@@ -439,10 +441,13 @@ const slidesJson = JSON.stringify(heroSlides);
       <div class="process-wrap">
         <div class="eyebrow"><i></i> DEPLOYMENT FRAMEWORK</div>
         <h3 class="sub-heading">Structured Four-Phase <em>Fleet Onboarding.</em></h3>
-        <div class="process-grid">
+        <div class="process-grid process-timeline">
           {processSteps.map((p) => (
-            <div class="process-card">
-              <span class="process-num">{p.step}</span>
+            <div class="process-card process-step-card">
+              <div class="process-card-top">
+                <span class="process-num">{p.step}</span>
+                <span class="process-icon"><Icon name={p.icon} /></span>
+              </div>
               <h4>{p.title}</h4>
               <p>{p.copy}</p>
             </div>
@@ -460,6 +465,23 @@ const slidesJson = JSON.stringify(heroSlides);
             <h2>Flexible Capital &amp; <em>Leasing Structures.</em></h2>
           </div>
           <p class="section-lead">Align fleet electrification with your corporate balance sheet through direct CapEx acquisition, partner-bank green credit facilities, or full-service operating leases.</p>
+        </div>
+
+        <div class="financing-banner">
+          <div class="financing-banner-media">
+            <img loading="lazy" src="/images/financing-deal.jpg" alt="Corporate fleet procurement executives shaking hands on an electric vehicle financing agreement">
+            <span class="photo-caption"><Icon name="shield" /> Accredited Philippine Partner-Bank Green Credit</span>
+          </div>
+          <div class="financing-banner-body">
+            <span class="financing-kicker">TURNKEY COMMERCIAL STRUCTURING</span>
+            <h3>Built for CFOs, Procurement Committees &amp; ESG Mandates.</h3>
+            <p>Every acquisition model bundles vehicle supply, EVIDA RA 11697 documentation, LTO green-plate processing, and optional depot DC charging hardware under a single commercial agreement.</p>
+            <div class="financing-badges">
+              <span><Icon name="check" /> Volume Fleet Rebates (3+ Units)</span>
+              <span><Icon name="check" /> Bundled Vehicle + Charger Financing</span>
+              <span><Icon name="check" /> 98% Contracted Uptime SLA</span>
+            </div>
+          </div>
         </div>
 
         <div class="plan-grid">
@@ -500,16 +522,21 @@ const slidesJson = JSON.stringify(heroSlides);
       <div class="case-grid">
         {deployments.map((d) => (
           <article class="case-card">
-            <div class="case-top">
-              <span class="case-loc"><Icon name="pin" /> {d.location}</span>
-              <span class="case-stat">{d.stat}</span>
+            <div class="case-media">
+              <img loading="lazy" src={`/images/${d.photo}`} alt={d.alt}>
+              <div class="case-media-shade"></div>
+              <span class="case-media-stat">{d.stat}</span>
+              <span class="case-media-loc"><Icon name="pin" /> {d.location}</span>
             </div>
-            <h3>{d.client}</h3>
-            <div class="case-fleet"><Icon name="bolt" /> {d.fleet}</div>
-            <blockquote>“{d.quote}”</blockquote>
-            <div class="case-author">
-              <strong>{d.person}</strong>
-              <small>{d.role}</small>
+            <div class="case-body">
+              <h3>{d.client}</h3>
+              <div class="case-fleet"><Icon name="bolt" /> {d.fleet}</div>
+              <blockquote>“{d.quote}”</blockquote>
+              <div class="case-author">
+                <strong>{d.person}</strong>
+                <small>{d.role}</small>
+                <small>Photo by <a href={d.source}>{d.photographer}</a> · <a href={`https://creativecommons.org/licenses/by-sa/${d.photoLicense}/`}>CC BY-SA {d.photoLicense}</a></small>
+              </div>
             </div>
           </article>
         ))}
@@ -718,6 +745,8 @@ const slidesJson = JSON.stringify(heroSlides);
     <!-- EXECUTIVE CTA & CORPORATE OFFICES -->
     <section class="section shell" id="contact">
       <div class="cta-banner">
+        <img class="cta-bg-photo" src="/images/hero-shuttle.jpg" alt="" aria-hidden="true" loading="lazy">
+        <div class="cta-bg-shade" aria-hidden="true"></div>
         <div class="cta-copy">
           <div class="hero-kicker"><span></span> ENTERPRISE FLEET ADVISORY</div>
           <h2>Schedule an Executive<br><em>Fleet Consultation.</em></h2>
@@ -731,20 +760,26 @@ const slidesJson = JSON.stringify(heroSlides);
 
       <div class="showroom-grid">
         {showrooms.map((s) => (
-          <div class="showroom-card">
-            <div class="showroom-head">
-              <span class="value-icon"><Icon name="building" /></span>
-              <div>
-                <h3>{s.name}</h3>
-                <small>{s.hours}</small>
+          <article class="showroom-card">
+            <div class="showroom-media">
+              <img loading="lazy" src={`/images/${s.photo}`} alt={s.alt}>
+              <span class="fleet-badge">{s.tag}</span>
+            </div>
+            <div class="showroom-body">
+              <div class="showroom-head">
+                <span class="value-icon"><Icon name="building" /></span>
+                <div>
+                  <h3>{s.name}</h3>
+                  <small>{s.hours}</small>
+                </div>
+              </div>
+              <p class="showroom-addr"><Icon name="pin" /> {s.address}</p>
+              <div class="showroom-links">
+                <span><Icon name="phone" /> {s.phone}</span>
+                <span><Icon name="mail" /> {s.email}</span>
               </div>
             </div>
-            <p class="showroom-addr"><Icon name="pin" /> {s.address}</p>
-            <div class="showroom-links">
-              <span><Icon name="phone" /> {s.phone}</span>
-              <span><Icon name="mail" /> {s.email}</span>
-            </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
@@ -854,6 +889,24 @@ const slidesJson = JSON.stringify(heroSlides);
       <p id="form-status" role="status"></p>
     </div>
   </dialog>
+
+  <!-- FLOATING WHATSAPP FLEET DESK -->
+  <a
+    class="wa-float"
+    href={whatsappHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Chat with our Fleet Sales Desk on WhatsApp (${whatsappConfig.displayNumber})`}
+  >
+    <span class="wa-icon-badge" aria-hidden="true">
+      <Icon name="whatsapp" />
+      <i class="wa-online-dot"></i>
+    </span>
+    <span class="wa-text">
+      <strong>WhatsApp Fleet Desk</strong>
+      <small>Direct sales &amp; unit check</small>
+    </span>
+  </a>
 
   <script type="application/json" id="luntian-slides" set:html={slidesJson}></script>
   <script type="application/json" id="luntian-fleet" set:html={fleetJson}></script>

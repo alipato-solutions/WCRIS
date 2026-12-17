@@ -286,21 +286,25 @@ export const solutions = [
 export const processSteps = [
   {
     step: "PHASE 01",
+    icon: "gauge" as const,
     title: "Route & Feasibility Study",
     copy: "Submit route profiles, daily mileage, and depot electrical capacity. Within 48 hours we deliver a validated range simulation and 5-year TCO model.",
   },
   {
     step: "PHASE 02",
+    icon: "building" as const,
     title: "Technical Demo & Commercials",
     copy: "Conduct an on-site executive ride-and-drive, finalize seating and livery specifications, and select capital purchase, bank financing, or lease terms.",
   },
   {
     step: "PHASE 03",
+    icon: "bolt" as const,
     title: "Depot Commissioning & LTO",
     copy: "While units undergo PDI and LTO/EVIDA registration, our engineers commission depot chargers and certify your drivers and dispatch staff.",
   },
   {
     step: "PHASE 04",
+    icon: "shield" as const,
     title: "Handover & SLA Support",
     copy: "Go live with cloud telematics, stocked local spare parts in Pampanga and Laguna, and mobile service units backed by a 4-hour Luzon response SLA.",
   },
@@ -361,6 +365,11 @@ export const deployments = [
   {
     client: "Hermosa Ecozone Logistics Park",
     location: "Hermosa, Bataan",
+    photo: "hermosa-ecozone.jpg",
+    alt: "Roadside sign at the Hermosa Ecozone Industrial Park entrance",
+    photographer: "Ramon FVelasquez",
+    source: "https://commons.wikimedia.org/wiki/File:Hermosa,Bataanjf2721_01.JPG",
+    photoLicense: "3.0",
     fleet: "8 × EV-E22 Shuttles · 4 × 60 kW DC Chargers",
     stat: "59% Energy Cost Reduction",
     quote:
@@ -371,6 +380,11 @@ export const deployments = [
   {
     client: "Clark Verde Business District",
     location: "Clark Freeport, Pampanga",
+    photo: "clark-freeport.jpg",
+    alt: "Clark Global City skyline in Pampanga",
+    photographer: "Ayamano2021",
+    source: "https://commons.wikimedia.org/wiki/File:Clark_Global_City_Skyline.jpg",
+    photoLicense: "4.0",
     fleet: "6 × EV-X16 Executive · Solar Canopy Depot",
     stat: "99.2% Schedule Reliability",
     quote:
@@ -381,6 +395,11 @@ export const deployments = [
   {
     client: "Sta. Rosa Campus & Estate Loop",
     location: "Sta. Rosa, Laguna",
+    photo: "santa-rosa-campus.jpg",
+    alt: "Polytechnic University of the Philippines sign at the Santa Rosa campus",
+    photographer: "Ralffralff",
+    source: "https://commons.wikimedia.org/wiki/File:PUP_Santa_Rosa,_Laguna,_Jul_2024.jpg",
+    photoLicense: "4.0",
     fleet: "5 × EV-M18 & 3 × EV-C12 Shuttles",
     stat: "112 Tonnes CO₂ Avoided / Yr",
     quote:
@@ -417,6 +436,13 @@ export const faqs = [
   },
 ];
 
+export const whatsappConfig = {
+  phoneDigits: "639175550188",
+  displayNumber: "+63 917 555 0188",
+  defaultMessage:
+    "Hello, I would like to inquire about your commercial electric shuttle mini buses and schedule a unit inspection.",
+} as const;
+
 export const showrooms = [
   {
     name: "Central Luzon Commissioning & Service Hub",
@@ -424,6 +450,9 @@ export const showrooms = [
     hours: "Mon–Sat · 8:00 AM – 6:00 PM",
     phone: "+63 (47) 842-9104",
     email: "fleet@yourcompany.ph",
+    photo: "client-pampanga.jpg",
+    alt: "Electric shuttle prototype inside the Central Luzon commissioning showroom",
+    tag: "PDI & Yard Walkthroughs",
   },
   {
     name: "Metro Manila Corporate Headquarters",
@@ -431,5 +460,8 @@ export const showrooms = [
     hours: "Mon–Fri · 9:00 AM – 6:00 PM (Executive Briefings)",
     phone: "+63 (02) 8541-3820",
     email: "enterprise@yourcompany.ph",
+    photo: "corp-hq.jpg",
+    alt: "Modern glass corporate headquarters building in Bonifacio Global City",
+    tag: "Executive Fleet Advisory",
   },
 ];
