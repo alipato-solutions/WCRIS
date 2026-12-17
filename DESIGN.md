@@ -10,6 +10,9 @@ Written at Revision 1 (2026-12-17) from the shipped site. Later revisions work i
 - Space: `--sec` clamp 88→160px section padding; `.wrap` max 1360px with 20–56px gutters.
 - Radii: media/cards 22px, big panels 26–32px, controls pill (999px).
 
+## Brand
+Mock brand **Luntian Electric Mobility**: 42px rounded tile (green gradient #1c9c69 → #0b4a33) with a white leaf outline and a mint (#6ee7b7) charge-bolt vein; wordmark "Luntian" Inter 600, −0.035em, "ELECTRIC MOBILITY" 8.5px tracked 0.24em. Mark tilts −8° on hover. Same mark is the favicon.
+
 ## Section grammar
 - `.sec` (white), `.sec.surface` (grey), `.on-dark` (forest) + `.grid-bg` + `.glow` for dark sections. Never two dark sections in a row except hero → sectors strip.
 - Every section opens with `<Eyebrow num="0n" label="…">` (number, growing line, label), then an `.h2` with `data-split`, and usually `.split-2` (heading left, `.lead` right).

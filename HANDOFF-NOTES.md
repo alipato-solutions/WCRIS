@@ -17,6 +17,8 @@ Plan: [_proposals/revision-1-plan.md](_proposals/revision-1-plan.md) (approved "
 Designer's review fixes: blank buttons (reset specificity), see-through coverflow cards, marquee Pause overlap, two invented headings replaced with original wording, duplicate Company photo.
 Recheck fixes: see QA-REPORT.md → Revision 1.
 
+**Mock brand (owner, 2026-12-17):** "Your Company Name" replaced with Luntian Electric Mobility, new SVG leaf-and-bolt logo and favicon (`public/favicon.svg`); emails moved to the mock domain luntianmobility.ph.
+
 **Still waiting on the client:** real brand name and logo, real contacts, offices, prices and case studies (all still the original sample content).
 
 **Not site changes:** none.
@@ -24,4 +26,4 @@ Recheck fixes: see QA-REPORT.md → Revision 1.
 **Browser note:** page transitions animate in Chrome, Edge and Safari 18.2+; Firefox navigates normally.
 
 ## Sample content to replace
-Brand ("YOUR COMPANY NAME", "YOUR LOGO"), phone numbers, emails, addresses, people and quotes, model prices and specs, case-study figures. Photo sources for the original stock images were not recorded (see CREDITS.md).
+Mock brand (Luntian Electric Mobility, logo, luntianmobility.ph emails), phone numbers, emails, addresses, people and quotes, model prices and specs, case-study figures. Photo sources for the original stock images were not recorded (see CREDITS.md).

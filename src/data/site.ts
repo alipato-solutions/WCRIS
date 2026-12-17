@@ -2,9 +2,9 @@ import { fleetModels } from './catalog';
 
 /** Shared site facts. All values come from the original one-page demo (sample content until the client sends real details). */
 export const site = {
-  name: 'Your Company Name',
+  name: 'Luntian Electric Mobility',
   phone: '+63 (02) 8541-3820',
-  email: 'fleet@yourcompany.ph',
+  email: 'fleet@luntianmobility.ph',
   compliance: 'EVIDA RA 11697 Compliant · Commercial EV Fleet Supplier',
   blurb:
     'Enterprise supplier of commercial electric shuttle mini buses, turnkey depot DC charging infrastructure, and SLA-backed fleet lifecycle support in the Philippines.',
