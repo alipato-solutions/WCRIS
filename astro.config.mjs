@@ -1,0 +1,15 @@
+import { defineConfig } from "astro/config";
+import node from "@astrojs/node";
+
+export default defineConfig({
+  adapter: node({ mode: "standalone" }),
+  output: "server",
+  devToolbar: { enabled: false },
+  vite: {
+    server: {
+      fs: {
+        deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.data/**"],
+      },
+    },
+  },
+});

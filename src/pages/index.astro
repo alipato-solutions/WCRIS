@@ -1,0 +1,865 @@
+---
+import Brand from '../components/Brand.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/services';
+import {
+  heroSlides,
+  sectorBar,
+  valueStrip,
+  storyStats,
+  fleetModels,
+  clientShowcase,
+  ecosystemPillars,
+  cabinFeatures,
+  solutions,
+  processSteps,
+  financingPlans,
+  deployments,
+  faqs,
+  showrooms,
+} from '../data/catalog';
+import '../styles/site.css';
+
+export const prerender = true;
+
+const firstSlide = heroSlides[0];
+const fleetJson = JSON.stringify(
+  Object.fromEntries(fleetModels.map((m) => [m.key, m])),
+);
+const slidesJson = JSON.stringify(heroSlides);
+---
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Your Company Name is a Philippine B2B supplier of commercial electric shuttle mini buses, turnkey depot DC charging infrastructure, and corporate fleet financing." />
+  <title>YOUR COMPANY NAME | Commercial Electric Shuttle Fleets Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div class="luntian" id="home">
+  <!-- CORPORATE UTILITY BAR -->
+  <div class="corp-topbar">
+    <div class="shell topbar-row">
+      <span class="topbar-badge"><Icon name="shield" /> EVIDA RA 11697 Compliant · Commercial EV Fleet Supplier</span>
+      <div class="topbar-contacts">
+        <span><Icon name="phone" /> +63 (02) 8541-3820</span>
+        <span><Icon name="mail" /> fleet@yourcompany.ph</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <header class="lt-header">
+    <div class="shell header-row">
+      <a class="brand-link" href="#home" aria-label="Your Company Name home"><Brand /></a>
+      <nav aria-label="Main navigation" id="primary-nav">
+        <a href="#home" class="active">Overview</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#savings">TCO &amp; Specs</a>
+        <a href="#solutions">Infrastructure</a>
+        <a href="#financing">Financing</a>
+        <a href="#clients">Case Studies</a>
+        <a href="#test-drive">Test Drive</a>
+      </nav>
+      <button class="pill header-contact" data-inquire data-service="Request a fleet quote">Request Proposal <Icon name="arrow" /></button>
+      <button class="menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu"><Icon name="menu" /></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO CAROUSEL -->
+    <section class="hero" aria-label="Featured commercial electric shuttles" aria-roledescription="carousel" data-slide="0">
+      <img class="hero-photo" src={`/images/${firstSlide.photo}`} fetchpriority="high" alt={firstSlide.alt}>
+      <div class="hero-shade"></div>
+      <div class="shell hero-layout">
+        <div class="hero-copy" aria-live="polite">
+          <div class="hero-kicker"><span></span> <b class="kicker-text">{firstSlide.kicker}</b></div>
+          <h1><span>{firstSlide.title}</span><em>{firstSlide.accent}</em></h1>
+          <p>{firstSlide.description.split('\n')[0]}<br class="desktop-br"> {firstSlide.description.split('\n')[1]}</p>
+          <div class="hero-actions">
+            <button class="pill lime" data-inquire data-service="Request a fleet quote">Request Fleet Proposal <Icon name="arrow" /></button>
+            <a class="pill outline" href="#fleet">View Fleet Portfolio <Icon name="diagonal" /></a>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <div class="pager">
+            <button aria-label="Previous slide" data-step="-1"><Icon name="left" /></button>
+            <button aria-label="Next slide" data-step="1"><Icon name="right" /></button>
+            <span id="slide-num">01</span>
+            <span class="progress"><i></i></span>
+            <span class="total">0{heroSlides.length}</span>
+          </div>
+          <span class="place"><Icon name="pin" /><span>{firstSlide.place}</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTERPRISE SECTORS BAR -->
+    <div class="sector-strip" aria-label="Sectors served">
+      <div class="shell sector-row">
+        <span class="sector-label">Industries Served</span>
+        <ul class="sector-list">
+          {sectorBar.map((sector) => (
+            <li>{sector}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- VALUE STRIP -->
+    <div class="values">
+      <div class="shell values-row">
+        {valueStrip.map(([icon, title, subtitle]) => (
+          <div class="value">
+            <span class="value-icon"><Icon name={icon} /></span>
+            <div><strong>{title}</strong><small>{subtitle}</small></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- CORPORATE OVERVIEW & PERFORMANCE METRICS -->
+    <section class="story-section section shell" id="story">
+      <div class="story">
+        <div class="story-picture">
+          <img loading="lazy" src="/images/fleet-hub.jpg" alt="Fleet of commercial green electric transit buses staged at a commissioning depot">
+          <span class="photo-caption"><Icon name="pin" /> Central Luzon Commissioning &amp; PDI Facility</span>
+        </div>
+        <div class="story-text">
+          <div class="eyebrow"><i></i> CORPORATE OVERVIEW</div>
+          <h2>Commercial EV Mobility,<br><em>Delivered Turnkey.</em></h2>
+          <p>Your Company Name is a Philippine enterprise fleet distributor specializing in 12- to 22-seater commercial electric shuttle mini buses. Every vehicle is specified for tropical duty cycles, high-utilization shift schedules, and predictable long-term asset economics.</p>
+          <p>We act as a single accountable partner for PEZA ecozones, corporate campuses, property developers, and transport cooperatives—integrating vehicle supply, depot DC charging, EVIDA/LTO compliance, operator certification, and SLA-backed field service.</p>
+          <div class="story-actions">
+            <a class="text-link" href="#savings">Review TCO &amp; Specifications <Icon name="arrow" /></a>
+            <a class="text-link" href="#test-drive">Schedule Test Drive / Unit Check <Icon name="diagonal" /></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="Operational performance indicators">
+        {storyStats.map((stat) => (
+          <div class="stat-card">
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- COMMERCIAL VEHICLE PORTFOLIO -->
+    <section class="fleet-wrap" id="fleet">
+      <div class="shell section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i></i> COMMERCIAL VEHICLE PORTFOLIO</div>
+            <h2>Four Purpose-Built <em>Shuttle Platforms.</em></h2>
+          </div>
+          <p class="section-lead">Delivered LTO-ready with EVIDA green plates, IP67 LFP battery architecture, 5-year powertrain coverage, and corporate livery integration. Select any model to review full technical specifications.</p>
+        </div>
+
+        <div class="fleet-grid">
+          {fleetModels.map((model) => (
+            <article class="fleet-card">
+              <button class="fleet-card-trigger" data-detail={model.key} aria-label={`Inspect ${model.name} technical datasheet`}>
+                <div class="fleet-media">
+                  <img src={`/images/${model.photo}`} alt={model.alt} loading="lazy">
+                  <span class="fleet-badge">{model.code} · {model.badge}</span>
+                </div>
+                <div class="fleet-body">
+                  <div class="fleet-title-row">
+                    <div>
+                      <strong>{model.name}</strong>
+                      <small>{model.tagline}</small>
+                    </div>
+                    <span class="card-arrow" aria-hidden="true"><Icon name="diagonal" /></span>
+                  </div>
+                  <div class="fleet-specs">
+                    <span><Icon name="people" /> {model.seats.split(' (')[0]}</span>
+                    <span><Icon name="battery" /> {model.battery.split(' (')[0]}</span>
+                    <span><Icon name="gauge" /> {model.range}</span>
+                    <span><Icon name="bolt" /> {model.fastCharge.split(' (')[0]}</span>
+                  </div>
+                  <div class="fleet-price-row">
+                    <div>
+                      <span class="price-label">Indicative Unit Price</span>
+                      <span class="fleet-price">{model.price}</span>
+                    </div>
+                    <span class="fleet-lease">{model.leaseFrom}</span>
+                  </div>
+                </div>
+              </button>
+            </article>
+          ))}
+        </div>
+
+        <!-- ACTUAL PHILIPPINE BUILDS & COMMISSIONING SHOWCASE -->
+        <div class="showcase-block" id="local-builds">
+          <div class="showcase-head">
+            <div>
+              <div class="eyebrow"><i></i> LOCAL COMMISSIONING &amp; CUSTOM LIVERIES</div>
+              <h3 class="sub-heading">Philippine Fleet Builds &amp; <em>Client Inspections.</em></h3>
+            </div>
+            <p class="showcase-lead">Representative unit configurations, custom estate liveries, and cabin inspections for Hermosa Ecozone and Pampanga deployments. Select any photograph to expand full resolution.</p>
+          </div>
+          <div class="showcase-grid">
+            {clientShowcase.map((item) => (
+              <article class="showcase-card">
+                <button
+                  type="button"
+                  class={`showcase-media ${item.studioDark ? 'studio-dark' : ''}`}
+                  data-lightbox={`/images/${item.photo}`}
+                  data-lightbox-title={item.title}
+                  data-lightbox-caption={item.caption}
+                  aria-label={`View full image: ${item.title}`}
+                >
+                  <img src={`/images/${item.photo}`} alt={item.alt} loading="lazy">
+                  <span class="fleet-badge">{item.tag}</span>
+                  <span class="zoom-chip">Inspect full photo <Icon name="diagonal" /></span>
+                </button>
+                <div class="showcase-body">
+                  <span class="case-loc"><Icon name="pin" /> {item.location}</span>
+                  <h4>{item.title}</h4>
+                  <p>{item.caption}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY, ENGINEERING & ESG STANDARDS -->
+    <section class="cabin-band section shell">
+      <div class="cabin-grid">
+        <div class="cabin-copy">
+          <div class="eyebrow"><i></i> ENGINEERING &amp; SAFETY STANDARDS</div>
+          <h2>Engineered for Uptime,<br><em>Safety &amp; ESG Governance.</em></h2>
+          <p class="cabin-intro">Every platform is specified to meet corporate occupational safety requirements, monsoon wading durability, and Scope 1 &amp; 2 fleet decarbonization targets.</p>
+          <div class="feature-list">
+            {cabinFeatures.map((feat) => (
+              <div class="feature-item">
+                <span class="value-icon"><Icon name={feat.icon} /></span>
+                <div>
+                  <h3>{feat.title}</h3>
+                  <p>{feat.copy}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="cabin-picture">
+          <img loading="lazy" src="/images/cabin-lowfloor.jpg" alt="Low-floor commercial electric shuttle interior with high-contrast safety handrails and wheelchair bay">
+          <span class="photo-caption"><Icon name="shield" /> Low-Floor PWD Zone · Commercial Safety Interior</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TCO MODEL & TECHNICAL COMPARISON -->
+    <section class="savings-wrap" id="savings">
+      <div class="shell section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i></i> FINANCIAL MODELING &amp; TECHNICAL SPECS</div>
+            <h2>Total Cost of Ownership <em>Estimator.</em></h2>
+          </div>
+          <p class="section-lead">Benchmark projected annual and 5-year operating expenditure savings against Euro-4 diesel coasters using current Philippine commercial diesel (₱62/L) and depot electricity tariffs.</p>
+        </div>
+
+        <div class="calc-card" id="tco-calculator">
+          <div class="calc-controls">
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="calc-units">Fleet Size (Units)</label>
+                <output id="out-units" for="calc-units">5 units</output>
+              </div>
+              <input id="calc-units" type="range" min="1" max="30" step="1" value="5" />
+            </div>
+
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="calc-km">Average Daily Utilization per Unit</label>
+                <output id="out-km" for="calc-km">120 km / day</output>
+              </div>
+              <input id="calc-km" type="range" min="50" max="220" step="10" value="120" />
+            </div>
+
+            <div class="calc-field">
+              <div class="calc-label-row">
+                <label for="calc-kwh">Commercial Electricity Tariff</label>
+                <output id="out-kwh" for="calc-kwh">₱11.50 / kWh</output>
+              </div>
+              <input id="calc-kwh" type="range" min="8" max="15" step="0.5" value="11.5" />
+            </div>
+
+            <p class="calc-note">Illustrative model assumptions: 300 operating days/year, diesel baseline at 5.2 km/L (₱62/L) + ₱145,000/yr PMS, EV efficiency at 0.52 kWh/km + ₱78,000/yr PMS. Formal engineering TCO audits are provided upon route submission.</p>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-primary">
+              <span>Projected Annual Fleet OpEx Savings</span>
+              <strong id="res-annual">₱1,404,754</strong>
+              <small>Combined energy &amp; preventive maintenance reduction</small>
+            </div>
+            <div class="calc-metrics">
+              <div>
+                <span>5-Year Cumulative</span>
+                <strong id="res-five-year">₱7.02M</strong>
+              </div>
+              <div>
+                <span>Diesel Displaced / Yr</span>
+                <strong id="res-diesel">34,615 L</strong>
+              </div>
+              <div>
+                <span>Scope 1 CO₂ Cut / Yr</span>
+                <strong id="res-co2">92.8 tonnes</strong>
+              </div>
+            </div>
+            <button class="pill lime calc-cta" id="calc-inquire-btn" data-inquire data-service="Request a fleet quote">
+              Request Formal TCO Audit <Icon name="arrow" />
+            </button>
+          </div>
+        </div>
+
+        <!-- TECHNICAL COMPARISON MATRIX -->
+        <div class="table-block">
+          <div class="table-head">
+            <h3>Commercial Fleet Technical Matrix</h3>
+            <span>Standard Philippine tropical HVAC configuration · Indicative EXW / LTO-ready pricing</span>
+          </div>
+          <div class="table-scroll">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Code</th>
+                  <th scope="col">Model</th>
+                  <th scope="col">Capacity</th>
+                  <th scope="col">LFP Battery</th>
+                  <th scope="col">Range (A/C On)</th>
+                  <th scope="col">DC Fast Charge</th>
+                  <th scope="col">Peak Output</th>
+                  <th scope="col">Indicative Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {fleetModels.map((m) => (
+                  <tr>
+                    <td><span class="model-code-pill">{m.code}</span></td>
+                    <td><strong>{m.name}</strong></td>
+                    <td>{m.seats}</td>
+                    <td>{m.battery}</td>
+                    <td>{m.range}</td>
+                    <td>{m.fastCharge}</td>
+                    <td>{m.motor}</td>
+                    <td class="price-cell">{m.price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TURNKEY INFRASTRUCTURE & CHARGING ECOSYSTEM -->
+    <section class="section shell" id="solutions">
+      <div class="solutions">
+        <div class="solutions-left">
+          <div class="eyebrow"><i></i> TURNKEY FLEET INFRASTRUCTURE</div>
+          <h2>Vehicles, Chargers &amp;<br><em>Single-Vendor SLAs.</em></h2>
+          <p class="solutions-lead">Our engineering division manages site load studies, commercial DC fast charger commissioning, and operator training to ensure zero-disruption cutover from diesel fleets.</p>
+          <div class="depot-card">
+            <img loading="lazy" src="/images/charging-depot.jpg" alt="Commercial dual-gun DC fast EV charging pedestal installed in a fleet depot">
+            <div class="depot-caption">
+              <strong>Commercial Depot Charging Hardware</strong>
+              <small>22 kW AC overnight wallboxes · 60–120 kW dual-gun CCS2 DC fast chargers · Solar BESS integration</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="solution-list">
+          {solutions.map((item, idx) => (
+            <details open={idx === 0}>
+              <summary>{item.title} <span></span></summary>
+              <p>{item.copy}</p>
+              <span class="solution-meta"><Icon name="check" /> {item.meta}</span>
+            </details>
+          ))}
+          <div class="solution-cta-row">
+            <button class="pill solid" data-inquire data-service="Depot charging & solar package">Schedule Site &amp; Load Assessment <Icon name="arrow" /></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTEGRATED EV CHARGING ECOSYSTEM (CLIENT ARCHITECTURE DIAGRAM) -->
+      <div class="ecosystem-block">
+        <div class="ecosystem-head">
+          <div>
+            <div class="eyebrow"><i></i> INTEGRATED EV CHARGING ECOSYSTEM</div>
+            <h3 class="sub-heading">Solar Generation, ESS &amp; <em>Mobile Dispatch Network.</em></h3>
+          </div>
+          <p class="showcase-lead">Complementing fixed depot chargers, our Cavite solar-and-ESS charging architecture deploys mobile fast chargers to high-utilization transit hubs and pilot corridors across Luzon and Metro Manila.</p>
+        </div>
+
+        <button
+          type="button"
+          class="ecosystem-diagram-btn"
+          data-lightbox="/images/client-charging-ecosystem.jpg"
+          data-lightbox-title="Integrated EV Charging Ecosystem — Solar Farm to Mobile Dispatch"
+          data-lightbox-caption="Cavite solar farm + containerized Energy Storage System (ESS) powering Life-Hunover dual-port mobile chargers across PERJODA, One (1) Cooperative, BGC Taguig, and Makati via our Smart App Platform."
+          aria-label="Open full-size Integrated EV Charging Ecosystem architecture diagram"
+        >
+          <img
+            src="/images/client-charging-ecosystem.jpg"
+            alt="Integrated EV Charging Ecosystem architecture showing Cavite Solar Farm, Energy Storage System, Life-Hunover Mobile Charger, Pilot Areas PERJODA, One Cooperative, BGC Taguig, Makati, and Smart App Platform"
+            loading="lazy"
+          >
+          <span class="diagram-bar">
+            <span><strong>Charging Architecture Roadmap</strong> · Cavite Solar &amp; ESS → Life-Hunover Mobile Chargers → Luzon &amp; NCR Pilot Hubs</span>
+            <span class="diagram-zoom">View Full Architecture <Icon name="diagonal" /></span>
+          </span>
+        </button>
+
+        <div class="process-grid ecosystem-pillars">
+          {ecosystemPillars.map((pillar) => (
+            <div class="process-card">
+              <span class="process-num">STAGE {pillar.step}</span>
+              <h4>{pillar.title}</h4>
+              <p>{pillar.copy}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4-PHASE PROCUREMENT & DEPLOYMENT FRAMEWORK -->
+      <div class="process-wrap">
+        <div class="eyebrow"><i></i> DEPLOYMENT FRAMEWORK</div>
+        <h3 class="sub-heading">Structured Four-Phase <em>Fleet Onboarding.</em></h3>
+        <div class="process-grid">
+          {processSteps.map((p) => (
+            <div class="process-card">
+              <span class="process-num">{p.step}</span>
+              <h4>{p.title}</h4>
+              <p>{p.copy}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPITAL & LEASING STRUCTURES -->
+    <section class="financing-wrap" id="financing">
+      <div class="shell section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i></i> COMMERCIAL ACQUISITION MODELS</div>
+            <h2>Flexible Capital &amp; <em>Leasing Structures.</em></h2>
+          </div>
+          <p class="section-lead">Align fleet electrification with your corporate balance sheet through direct CapEx acquisition, partner-bank green credit facilities, or full-service operating leases.</p>
+        </div>
+
+        <div class="plan-grid">
+          {financingPlans.map((plan) => (
+            <article class={`plan-card ${plan.featured ? 'featured' : ''}`}>
+              <span class="plan-tag">{plan.tag}</span>
+              <h3>{plan.title}</h3>
+              <div class="plan-price">{plan.price}</div>
+              <p>{plan.description}</p>
+              <ul class="plan-perks">
+                {plan.perks.map((perk) => (
+                  <li><Icon name="check" /> <span>{perk}</span></li>
+                ))}
+              </ul>
+              <button
+                class={`pill ${plan.featured ? 'lime' : 'solid'}`}
+                data-inquire
+                data-service={plan.service}
+              >
+                {plan.cta} <Icon name="arrow" />
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTERPRISE CASE STUDIES -->
+    <section class="section shell" id="clients">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><i></i> CLIENT CASE STUDIES</div>
+          <h2>Proven Performance Across <em>Philippine Corridors.</em></h2>
+        </div>
+        <p class="section-lead">Representative enterprise deployments illustrating operational reliability, energy cost reduction, and verifiable Scope 1 emissions abatement.</p>
+      </div>
+
+      <div class="case-grid">
+        {deployments.map((d) => (
+          <article class="case-card">
+            <div class="case-top">
+              <span class="case-loc"><Icon name="pin" /> {d.location}</span>
+              <span class="case-stat">{d.stat}</span>
+            </div>
+            <h3>{d.client}</h3>
+            <div class="case-fleet"><Icon name="bolt" /> {d.fleet}</div>
+            <blockquote>“{d.quote}”</blockquote>
+            <div class="case-author">
+              <strong>{d.person}</strong>
+              <small>{d.role}</small>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- PROCUREMENT & TECHNICAL FAQ -->
+    <section class="faq-wrap" id="faq">
+      <div class="shell section faq-layout">
+        <div class="faq-side">
+          <div class="eyebrow"><i></i> PROCUREMENT &amp; TECHNICAL FAQ</div>
+          <h2>Key Specifications &amp; <em>Compliance.</em></h2>
+          <p>Concise technical guidance for procurement committees, estate engineers, and corporate sustainability leads.</p>
+          <div class="faq-support-card">
+            <img loading="lazy" src="/images/charging-plug.jpg" alt="Commercial CCS2 EV charging connector plugged into an electric vehicle inlet">
+            <div class="faq-support-body">
+              <strong>Request Technical Documentation</strong>
+              <p>Receive formal PDF vehicle datasheets, CAD charger footprints, and EVIDA compliance briefs within one business day.</p>
+              <button class="text-link" data-inquire data-service="General enquiry">Contact Fleet Engineering <Icon name="arrow" /></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="solution-list faq-list">
+          {faqs.map((item, idx) => (
+            <details open={idx === 0}>
+              <summary>{item.q} <span></span></summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- TEST DRIVE & UNIT INSPECTION ENQUIRY SECTION -->
+    <section class="booking-wrap" id="test-drive">
+      <div class="shell section">
+        <div class="section-head booking-section-head">
+          <div>
+            <div class="eyebrow"><i></i> DEMONSTRATION &amp; YARD INSPECTION</div>
+            <h2>Schedule a Test Drive or <em>Unit Inspection.</em></h2>
+          </div>
+          <p class="section-lead">Inspect rolling stock at our Central Luzon commissioning facility or arrange a private on-site demonstration at your industrial park, campus, or corporate estate.</p>
+        </div>
+
+        <div class="booking-frame">
+          <!-- LEFT: LIVE AUTOMOTIVE SHOWCASE PANEL -->
+          <aside class="booking-showcase" aria-label="Selected vehicle preview and inspection agenda">
+            <div class="booking-preview">
+              <img
+                id="td-preview-img"
+                src="/images/model-hermosa-22.jpg"
+                alt="EV-E22 — E-Shuttle 22 commercial electric mini bus preview"
+                loading="lazy"
+              >
+              <div class="booking-preview-shade"></div>
+              <div class="booking-preview-meta">
+                <span class="preview-code" id="td-preview-code">EV-E22 · FLAGSHIP COMMERCIAL</span>
+                <strong id="td-preview-name">E-Shuttle 22</strong>
+              </div>
+            </div>
+
+            <div class="booking-preview-specs" id="td-preview-specs">
+              <div><small>Capacity</small><strong id="td-spec-seats">22 seated</strong></div>
+              <div><small>Range (A/C On)</small><strong id="td-spec-range">210 km</strong></div>
+              <div><small>Battery</small><strong id="td-spec-battery">105 kWh LFP</strong></div>
+            </div>
+
+            <div class="booking-agenda">
+              <span class="agenda-kicker">What Your Team Evaluates</span>
+              <ol class="agenda-list">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <strong>Chassis, Battery &amp; Cabin Audit</strong>
+                    <p>Review IP67 LFP pack sealing, low-floor boarding geometry, and 18,000 BTU tropical roof HVAC.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <strong>Guided Road Test &amp; Acoustic Check</strong>
+                    <p>Test torque delivery, turning radius, regenerative braking, and sub-62 dB passenger cabin quietness.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <strong>Depot Charger &amp; Commercial Briefing</strong>
+                    <p>Walk through electrical load requirements, LTO/EVIDA processing, and CapEx vs. lease numbers.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="booking-desk-meta">
+              <div>
+                <small>Commissioning Yard</small>
+                <strong>Hermosa–Clark Corridor, Bataan</strong>
+              </div>
+              <div>
+                <small>Fleet Desk &amp; Confirmation</small>
+                <strong>+63 (02) 8541-3820 · 4-Hr SLA</strong>
+              </div>
+            </div>
+          </aside>
+
+          <!-- RIGHT: STRUCTURED PROCUREMENT BOOKING FORM -->
+          <div class="booking-form-panel">
+            <form id="test-drive-form" action="/api/enquiries" method="post">
+              <div class="form-step-head">
+                <span>01</span>
+                <strong>Booking Type &amp; Vehicle</strong>
+              </div>
+
+              <div class="visit-tabs" role="radiogroup" aria-label="Select enquiry purpose">
+                <label class="visit-tab">
+                  <input type="radio" name="service" value="Book a test drive" checked />
+                  <span>Test Drive</span>
+                </label>
+                <label class="visit-tab">
+                  <input type="radio" name="service" value="Unit inspection / yard walkthrough" />
+                  <span>Unit Inspection</span>
+                </label>
+                <label class="visit-tab">
+                  <input type="radio" name="service" value="On-site estate fleet demo" />
+                  <span>On-Site Estate Demo</span>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>Vehicle Model *
+                  <select name="model" id="td-model" required>
+                    {fleetModels.map((m) => (
+                      <option value={`${m.code} — ${m.name}`} data-key={m.key}>
+                        {m.code} — {m.name}
+                      </option>
+                    ))}
+                    <option value="Full Lineup & Local Yard Walkthrough" data-key="walkthrough">
+                      Full Lineup &amp; Yard Walkthrough
+                    </option>
+                  </select>
+                </label>
+                <label>Inspection Venue *
+                  <select name="visit_location" required>
+                    <option value="Central Luzon Commissioning Yard (Hermosa–Clark, Bataan)">Hermosa–Clark Yard, Bataan</option>
+                    <option value="Metro Manila Briefing & Demo (BGC, Taguig)">BGC Corporate Demo, Taguig</option>
+                    <option value="On-Site at Client Facility / Ecozone">On-Site at Client Facility</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>Preferred Date *
+                  <input type="date" name="preferred_date" id="td-date" required />
+                </label>
+                <label>Preferred Window *
+                  <select name="preferred_time" required>
+                    <option value="Morning (9:00 AM – 12:00 PM)">Morning · 09:00 – 12:00</option>
+                    <option value="Afternoon (1:30 PM – 4:30 PM)">Afternoon · 13:30 – 16:30</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-step-head form-step-divider">
+                <span>02</span>
+                <strong>Representative &amp; Route Notes</strong>
+              </div>
+
+              <div class="form-row">
+                <label>Full Name *
+                  <input name="contact_name" autocomplete="name" maxlength="100" placeholder="Juan Dela Cruz" required />
+                </label>
+                <label>Company / Estate / LGU
+                  <input name="company" autocomplete="organization" maxlength="120" placeholder="Organization name" />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>Corporate Email *
+                  <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@company.ph" required />
+                </label>
+                <label>Direct Phone / Mobile *
+                  <input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="+63 9XX XXX XXXX" required />
+                </label>
+              </div>
+
+              <label>Inspection Priorities, Attendees or Target Route *
+                <textarea name="route" id="td-notes" rows="3" maxlength="1500" placeholder="e.g. 3 operations leads visiting to inspect EV-E22 cabin layout, battery specs, and road-test turning radius." required></textarea>
+              </label>
+
+              <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+
+              <div class="booking-submit-row">
+                <button class="pill solid booking-submit-btn" type="submit">Confirm Booking Request <Icon name="arrow" /></button>
+                <span class="booking-privacy">Assigned directly to a fleet engineer · Mon–Sat scheduling</span>
+              </div>
+            </form>
+
+            <div id="test-drive-status" class="booking-status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXECUTIVE CTA & CORPORATE OFFICES -->
+    <section class="section shell" id="contact">
+      <div class="cta-banner">
+        <div class="cta-copy">
+          <div class="hero-kicker"><span></span> ENTERPRISE FLEET ADVISORY</div>
+          <h2>Schedule an Executive<br><em>Fleet Consultation.</em></h2>
+          <p>Book a live demonstration at our Central Luzon commissioning hub or request a formal commercial proposal with route simulation, depot charger engineering, and 5-year TCO analysis.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="pill lime" data-inquire data-service="Request a fleet quote">Request Fleet Proposal <Icon name="arrow" /></button>
+          <a class="pill outline" href="#test-drive">Book Test Drive / Unit Check <Icon name="diagonal" /></a>
+        </div>
+      </div>
+
+      <div class="showroom-grid">
+        {showrooms.map((s) => (
+          <div class="showroom-card">
+            <div class="showroom-head">
+              <span class="value-icon"><Icon name="building" /></span>
+              <div>
+                <h3>{s.name}</h3>
+                <small>{s.hours}</small>
+              </div>
+            </div>
+            <p class="showroom-addr"><Icon name="pin" /> {s.address}</p>
+            <div class="showroom-links">
+              <span><Icon name="phone" /> {s.phone}</span>
+              <span><Icon name="mail" /> {s.email}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <!-- CORPORATE FOOTER -->
+  <footer class="lt-footer">
+    <div class="shell footer-top">
+      <div class="footer-brand">
+        <a href="#home" aria-label="Your Company Name home"><Brand /></a>
+        <p>Enterprise supplier of commercial electric shuttle mini buses, turnkey depot DC charging infrastructure, and SLA-backed fleet lifecycle support in the Philippines.</p>
+        <span class="footer-compliance"><Icon name="shield" /> EVIDA RA 11697 Compliant · LTO-Ready Fleet Supply</span>
+      </div>
+      <div class="footer-col">
+        <strong>Navigation</strong>
+        <a href="#story">Company Overview</a>
+        <a href="#fleet">Fleet Portfolio</a>
+        <a href="#local-builds">Local Commissioning</a>
+        <a href="#savings">TCO Estimator</a>
+        <a href="#solutions">Charging Infrastructure</a>
+        <a href="#financing">Financing &amp; Lease</a>
+        <a href="#test-drive">Book Test Drive</a>
+      </div>
+      <div class="footer-col">
+        <strong>Commercial Models</strong>
+        {fleetModels.map((m) => (
+          <button type="button" class="footer-link-btn" data-detail={m.key}>{m.code} — {m.name}</button>
+        ))}
+      </div>
+      <div class="footer-col">
+        <strong>Corporate Offices</strong>
+        <span>Hermosa–Clark Hub, Bataan</span>
+        <span>High Street South, BGC, Taguig</span>
+        <span>+63 (02) 8541-3820</span>
+        <span>fleet@yourcompany.ph</span>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© 2026 Your Company Name Inc. · Commercial Mockup Showcase · Stock photography via Unsplash, Pexels &amp; Wikimedia Commons</span>
+      <a class="back-top" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- VEHICLE TECHNICAL DATASHEET DIALOG -->
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <button class="dialog-close" aria-label="Close vehicle specifications"><Icon name="close" /></button>
+    <img class="detail-photo" alt="">
+    <div class="dialog-body">
+      <div class="detail-meta-row">
+        <div class="eyebrow"><i></i> <span id="detail-badge">TECHNICAL SPECIFICATION</span></div>
+        <span class="detail-price" id="detail-price"></span>
+      </div>
+      <h2 id="detail-title"></h2>
+      <p id="detail-copy"></p>
+      <div class="detail-spec-grid" id="detail-specs"></div>
+      <ul class="detail-highlights" id="detail-highlights"></ul>
+      <div class="detail-actions">
+        <button class="pill solid" id="detail-inquire-btn" data-inquire data-service="Request a fleet quote">
+          Request Formal Quote <Icon name="arrow" />
+        </button>
+        <button type="button" class="pill secondary-btn" id="detail-testdrive-btn">
+          Book Test Drive / Check Unit <Icon name="diagonal" />
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- IMAGE LIGHTBOX DIALOG -->
+  <dialog id="lightbox-dialog" class="lightbox-dialog" aria-labelledby="lightbox-title">
+    <button class="dialog-close" aria-label="Close image preview"><Icon name="close" /></button>
+    <div class="lightbox-frame">
+      <img id="lightbox-img" alt="">
+    </div>
+    <div class="lightbox-bar">
+      <h3 id="lightbox-title"></h3>
+      <p id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <!-- CORPORATE ENQUIRY DIALOG -->
+  <dialog id="enquiry" aria-labelledby="enquiry-title">
+    <button class="dialog-close" aria-label="Close enquiry form"><Icon name="close" /></button>
+    <div class="dialog-body">
+      <div class="eyebrow"><i></i> CORPORATE FLEET DESK</div>
+      <h2 id="enquiry-title">Request a Fleet Proposal.</h2>
+      <form id="enquiry-form" action="/api/enquiries" method="post">
+        <div class="form-row">
+          <label>Full Name<input name="contact_name" autocomplete="name" maxlength="100" required></label>
+          <label>Organization / Estate / LGU<input name="company" autocomplete="organization" maxlength="120" placeholder="Company name"></label>
+        </div>
+        <div class="form-row">
+          <label>Corporate Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+          <label>Projected Fleet Volume
+            <select name="fleet_size">
+              <option value="1–2 units">1–2 units</option>
+              <option value="3–5 units">3–5 units</option>
+              <option value="6–15 units">6–15 units</option>
+              <option value="16+ units">16+ units</option>
+            </select>
+          </label>
+        </div>
+        <label>Enquiry Category<select name="service">{services.map((service) => <option>{service}</option>)}</select></label>
+        <label>Route Profile, Location &amp; Model Requirements<textarea name="route" rows="3" maxlength="1500" placeholder="e.g. 8 × EV-E22 units for multi-shift staff pickups in Hermosa Ecozone, Bataan" required></textarea></label>
+        <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="pill solid" type="submit">Submit Fleet Enquiry <Icon name="arrow" /></button>
+      </form>
+      <p id="form-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="luntian-slides" set:html={slidesJson}></script>
+  <script type="application/json" id="luntian-fleet" set:html={fleetJson}></script>
+</div>
+<script>
+  import "../scripts/site.js";
+</script>
+</body>
+</html>
