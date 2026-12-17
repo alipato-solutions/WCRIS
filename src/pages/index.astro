@@ -15,7 +15,6 @@ import {
   processSteps,
   financingPlans,
   deployments,
-  whatsappConfig,
   faqs,
   showrooms,
 } from '../data/catalog';
@@ -24,7 +23,6 @@ import '../styles/site.css';
 export const prerender = true;
 
 const firstSlide = heroSlides[0];
-const whatsappHref = `https://wa.me/${whatsappConfig.phoneDigits}?text=${encodeURIComponent(whatsappConfig.defaultMessage)}`;
 const fleetJson = JSON.stringify(
   Object.fromEntries(fleetModels.map((m) => [m.key, m])),
 );
@@ -889,24 +887,6 @@ const slidesJson = JSON.stringify(heroSlides);
       <p id="form-status" role="status"></p>
     </div>
   </dialog>
-
-  <!-- FLOATING WHATSAPP FLEET DESK -->
-  <a
-    class="wa-float"
-    href={whatsappHref}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`Chat with our Fleet Sales Desk on WhatsApp (${whatsappConfig.displayNumber})`}
-  >
-    <span class="wa-icon-badge" aria-hidden="true">
-      <Icon name="whatsapp" />
-      <i class="wa-online-dot"></i>
-    </span>
-    <span class="wa-text">
-      <strong>WhatsApp Fleet Desk</strong>
-      <small>Direct sales &amp; unit check</small>
-    </span>
-  </a>
 
   <script type="application/json" id="luntian-slides" set:html={slidesJson}></script>
   <script type="application/json" id="luntian-fleet" set:html={fleetJson}></script>

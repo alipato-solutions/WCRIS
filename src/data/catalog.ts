@@ -436,13 +436,6 @@ export const faqs = [
   },
 ];
 
-export const whatsappConfig = {
-  phoneDigits: "639175550188",
-  displayNumber: "+63 917 555 0188",
-  defaultMessage:
-    "Hello, I would like to inquire about your commercial electric shuttle mini buses and schedule a unit inspection.",
-} as const;
-
 export const showrooms = [
   {
     name: "Central Luzon Commissioning & Service Hub",
